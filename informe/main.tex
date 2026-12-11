@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,booktabs,graphicx,siunitx,url}
+
+\title{Hito 3: Modelación y verificación de una viga compuesta}
+\author{Scarlette Vargas Guerrero \\ Gabriela Soto Guzman}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Problema y objetivo}
+
+Se estudia la respuesta estática de una viga compuesta de
+madera y hormigón sometida a una carga uniformemente
+distribuida. El objetivo es implementar un modelo mediante
+APDL y PyMAPDL, verificar sus resultados respecto a una
+solución analítica y estudiar la influencia de la
+discretización, la carga y la rigidez del hormigón.
+
+\section{Datos, supuestos y método}
+
+La viga tiene una longitud de 5000 mm y un ancho constante
+de 200 mm. Las propiedades de ambas capas se presentan en
+la Tabla \ref{tab:materiales}.
+
+\begin{table}[htbp]
+\centering
+\caption{Propiedades de los materiales.}
+\label{tab:materiales}
+\begin{tabular}{lrrr}
+\toprule
+Material & Altura (mm) & $E$ (MPa) & $\nu$ \\
+\midrule
+Madera   & 300 & 10000 & 0,30 \\
+Hormigón & 100 & 30000 & 0,20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Se considera un modelo bidimensional de tensión plana
+con espesor constante, comportamiento elástico lineal,
+pequeñas deformaciones y unión perfecta entre materiales
+mediante nodos compartidos. La madera se representa
+mediante propiedades isotrópicas efectivas. No se
+considera el peso propio.
+
+En el apoyo A se restringen los desplazamientos horizontal
+y vertical, mientras que en B solo se restringe el
+desplazamiento vertical. La carga base es de 8 N/mm,
+aplicada sobre el borde superior mediante fuerzas
+nodales equivalentes.
+
+Se utiliza el elemento PLANE182 \cite{plane182}
+con KEYOPT(1)=2, KEYOPT(3)=3 y espesor de 200 mm. La implementación en PyMAPDL \cite{pymapdl} emplea los métodos correspondientes a los
+comandos APDL para definir propiedades, restricciones,
+cargas y extracción de resultados.
+
+\begin{table}[htbp]
+\centering
+\caption{Correspondencia APDL--PyMAPDL.}
+\begin{tabular}{lll}
+\toprule
+Bloque & APDL & PyMAPDL \\
+\midrule
+Propiedades & ET, KEYOPT, MP, R & et, keyopt, mp, r \\
+Contorno y carga & D, F & d, f \\
+Extracción & ESEL, *GET & esel, get\_value \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Como referencia independiente se utiliza la teoría de
+Euler--Bernoulli. La posición del eje neutro y la rigidez
+equivalente se determinan mediante:
+
+\begin{equation}
+\bar{y}=
+\frac{\sum_i E_i A_i y_i}{\sum_i E_i A_i},
+\qquad
+D=\sum_i E_i
+\left[I_i+A_i(y_i-\bar{y})^2\right].
+\end{equation}
+
+El desplazamiento vertical y las tensiones longitudinales
+en el centro de la viga se calculan como:
+
+\begin{equation}
+u_y=-\frac{5qL^4}{384D},
+\qquad
+\sigma_{xx,i}=-\frac{E_iM(y_i-\bar{y})}{D},
+\end{equation}
+
+donde $M=qL^2/8$ corresponde al momento flector máximo.
+
+\section{Resultados y verificación}
+
+Para el caso base, la referencia analítica entrega una
+posición del eje neutro de 250 mm y una rigidez equivalente
+de $1,70\times10^{13}$ N\,mm$^2$.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparación de resultados del caso base.}
+\label{tab:resultados}
+\begin{tabular}{lrrrr}
+\toprule
+Variable & E--B & M1 & M2 & M3 \\
+\midrule
+$u_y$ (mm)       & -3,8297 & -- & -- & -- \\
+$R_{Ay}$ (kN)    & 20,0000 & -- & -- & -- \\
+$R_{By}$ (kN)    & 20,0000 & -- & -- & -- \\
+$\sigma_m$ (MPa) & 1,4706  & -- & -- & -- \\
+$\sigma_c$ (MPa) & -4,4118 & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El desequilibrio vertical se determina mediante:
+
+\begin{equation}
+e_R=100\frac{|R_{Ay}+R_{By}-qL|}{|qL|}.
+\end{equation}
+
+Para comparar dos discretizaciones sucesivas se utiliza:
+
+\begin{equation}
+c_Q=100\frac{|Q_{\mathrm{fina}}-Q_{\mathrm{previa}}|}
+{|Q_{\mathrm{fina}}|}.
+\end{equation}
+
+Los criterios de aceptación corresponden a un
+desequilibrio máximo de 0,1\%, una variación del
+desplazamiento M2--M3 de hasta 2\% y una variación
+de cada tensión de hasta 5\%.
+
+Las cinco pruebas originales de geometría, conectividad
+y carga fueron aprobadas. La equivalencia APDL--PyMAPDL,
+la convergencia y el estudio paramétrico permanecen
+pendientes de ejecución en el solver.
+
+% Incorporar gráfico de convergencia.
+% Incorporar gráfico de sensibilidad.
+% Completar resultados y criterios con los CSV reales.
+
+\section{Interpretación y conclusiones}
+
+La solución analítica muestra que el eje neutro se
+desplaza hacia la capa de mayor rigidez. En los puntos
+de consulta, la madera trabaja a tracción y el hormigón
+a compresión.
+
+Bajo las hipótesis de elasticidad lineal, se espera una
+respuesta proporcional a la carga para propiedades
+constantes. Un aumento del módulo de elasticidad del
+hormigón modifica la rigidez equivalente y la posición
+del eje neutro.
+
+La selección definitiva de la malla y la evaluación de
+estas tendencias requieren los resultados numéricos.
+Las diferencias respecto a Euler--Bernoulli pueden
+asociarse a la deformación por cortante y a la
+idealización de los apoyos.
+
+Como propuesta de validación experimental, se plantea
+medir el desplazamiento vertical en el centro de una
+viga bicapa sometida a una carga conocida. Esta medición
+no fue realizada en el presente estudio.
+
+\section*{Declaración de uso de IA}
+
+Se utilizó ChatGPT como apoyo en la implementación de
+la referencia analítica y la redacción del informe. Se comprobó
+la solución analítica mediante cálculos independientes,
+se revisó la sintaxis de Python y se ejecutaron las
+pruebas suministradas. La verificación mediante ANSYS
+permanece pendiente.
+
+\bibliographystyle{plain}
+\bibliography{referencias}
+\end{document}
