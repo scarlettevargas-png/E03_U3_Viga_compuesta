@@ -1,0 +1,127 @@
+caso,prueba,valor,referencia,tolerancia,unidad,cumple,observacion
+CONV_M1,resultante nodal prevista,0.0,0,1e-08,%,si,"Distribucion calculada, no lectura del solver; calculado=-40000; comparado=-40000"
+CONV_M1,equilibrio vertical,4.12099325330928e-09,0,0.1,%,si,; calculado=40000; comparado=40000
+CONV_M1,Euler-Bernoulli u_c_mm,2.641797710030286,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=-3.93082865; comparado=-3.829656863
+CONV_M1,Euler-Bernoulli RAy_N,3.935329004889354e-09,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=20000; comparado=20000
+CONV_M1,Euler-Bernoulli RBy_N,4.30663931183517e-09,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=20000; comparado=20000
+CONV_M1,Euler-Bernoulli sx_m_MPa,0.4523701667785715,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=1.463935733; comparado=1.470588235
+CONV_M1,Euler-Bernoulli sx_c_MPa,0.23703893025716855,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=-4.401307106; comparado=-4.411764706
+CONV_M2,resultante nodal prevista,0.0,0,1e-08,%,si,"Distribucion calculada, no lectura del solver; calculado=-40000; comparado=-40000"
+CONV_M2,equilibrio vertical,1.2841519492212683e-08,0,0.1,%,si,; calculado=39999.99999; comparado=40000
+CONV_M2,Euler-Bernoulli u_c_mm,3.1044709407086324,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=-3.948547447; comparado=-3.829656863
+CONV_M2,Euler-Bernoulli RAy_N,1.3389962987275794e-08,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=20000; comparado=20000
+CONV_M2,Euler-Bernoulli RBy_N,1.2293094187043607e-08,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=20000; comparado=20000
+CONV_M2,Euler-Bernoulli sx_m_MPa,0.3455381393432688,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=1.465506792; comparado=1.470588235
+CONV_M2,Euler-Bernoulli sx_c_MPa,0.13170655568441464,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=-4.405954123; comparado=-4.411764706
+CONV_M3,resultante nodal prevista,0.0,0,1e-08,%,si,"Distribucion calculada, no lectura del solver; calculado=-40000; comparado=-40000"
+CONV_M3,equilibrio vertical,6.053127435734495e-08,0,0.1,%,si,; calculado=39999.99998; comparado=40000
+CONV_M3,Euler-Bernoulli u_c_mm,3.512181037660544,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=-3.964161345; comparado=-3.829656863
+CONV_M3,Euler-Bernoulli RAy_N,4.611523763742298e-08,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=19999.99999; comparado=20000
+CONV_M3,Euler-Bernoulli RBy_N,7.49472928873729e-08,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=19999.99999; comparado=20000
+CONV_M3,Euler-Bernoulli sx_m_MPa,0.3187997341156077,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=1.465900004; comparado=1.470588235
+CONV_M3,Euler-Bernoulli sx_c_MPa,0.10533968607585345,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=-4.407117367; comparado=-4.411764706
+P11,resultante nodal prevista,0.0,0,1e-08,%,si,"Distribucion calculada, no lectura del solver; calculado=-32000; comparado=-32000"
+P11,equilibrio vertical,1.1035240277124103e-08,0,0.1,%,si,; calculado=32000; comparado=32000
+P11,Euler-Bernoulli u_c_mm,2.8624067023602153,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=-3.441595513; comparado=-3.345824411
+P11,Euler-Bernoulli RAy_N,1.0206247225141852e-08,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=16000; comparado=16000
+P11,Euler-Bernoulli RBy_N,1.1864221960422583e-08,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=16000; comparado=16000
+P11,Euler-Bernoulli sx_m_MPa,0.33353504166008,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=1.138232291; comparado=1.142041399
+P11,Euler-Bernoulli sx_c_MPa,0.11970199644565899,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=-3.422023058; comparado=-3.426124197
+P12,resultante nodal prevista,0.0,0,1e-08,%,si,"Distribucion calculada, no lectura del solver; calculado=-32000; comparado=-32000"
+P12,equilibrio vertical,1.2841428542742505e-08,0,0.1,%,si,; calculado=32000; comparado=32000
+P12,Euler-Bernoulli u_c_mm,3.104470940708644,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=-3.158837958; comparado=-3.06372549
+P12,Euler-Bernoulli RAy_N,1.3389501418714645e-08,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=16000; comparado=16000
+P12,Euler-Bernoulli RBy_N,1.2293344298086594e-08,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=16000; comparado=16000
+P12,Euler-Bernoulli sx_m_MPa,0.34554421901703214,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=1.172405362; comparado=1.176470588
+P12,Euler-Bernoulli sx_c_MPa,0.13170858224232695,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=-3.524763227; comparado=-3.529411765
+P13,resultante nodal prevista,0.0,0,1e-08,%,si,"Distribucion calculada, no lectura del solver; calculado=-32000; comparado=-32000"
+P13,equilibrio vertical,9.945142664946615e-09,0,0.1,%,si,; calculado=32000; comparado=32000
+P13,Euler-Bernoulli u_c_mm,3.3010742209160613,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=-2.957666522; comparado=-2.863151757
+P13,Euler-Bernoulli RAy_N,9.033328751684166e-09,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=16000; comparado=16000
+P13,Euler-Bernoulli RBy_N,1.0856967946892836e-08,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=16000; comparado=16000
+P13,Euler-Bernoulli sx_m_MPa,0.3568520396947719,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=1.195120215; comparado=1.1994003
+P13,Euler-Bernoulli sx_c_MPa,0.1430161645015308,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=-3.593054891; comparado=-3.5982009
+P21,resultante nodal prevista,0.0,0,1e-08,%,si,"Distribucion calculada, no lectura del solver; calculado=-40000; comparado=-40000"
+P21,equilibrio vertical,1.1034953786293044e-08,0,0.1,%,si,; calculado=40000; comparado=40000
+P21,Euler-Bernoulli u_c_mm,2.8624067023601913,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=-4.301994392; comparado=-4.182280514
+P21,Euler-Bernoulli RAy_N,1.0205822036368772e-08,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=20000; comparado=20000
+P21,Euler-Bernoulli RBy_N,1.1864085536217318e-08,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=20000; comparado=20000
+P21,Euler-Bernoulli sx_m_MPa,0.33353608548642555,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=1.422790349; comparado=1.427551749
+P21,Euler-Bernoulli sx_c_MPa,0.11969782114029764,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=-4.277529001; comparado=-4.282655246
+P22,resultante nodal prevista,0.0,0,1e-08,%,si,"Distribucion calculada, no lectura del solver; calculado=-40000; comparado=-40000"
+P22,equilibrio vertical,1.2841519492212683e-08,0,0.1,%,si,; calculado=39999.99999; comparado=40000
+P22,Euler-Bernoulli u_c_mm,3.1044709407086324,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=-3.948547447; comparado=-3.829656863
+P22,Euler-Bernoulli RAy_N,1.3389962987275794e-08,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=20000; comparado=20000
+P22,Euler-Bernoulli RBy_N,1.2293094187043607e-08,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=20000; comparado=20000
+P22,Euler-Bernoulli sx_m_MPa,0.3455381393432688,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=1.465506792; comparado=1.470588235
+P22,Euler-Bernoulli sx_c_MPa,0.13170655568441464,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=-4.405954123; comparado=-4.411764706
+P23,resultante nodal prevista,0.0,0,1e-08,%,si,"Distribucion calculada, no lectura del solver; calculado=-40000; comparado=-40000"
+P23,equilibrio vertical,9.944615158019587e-09,0,0.1,%,si,; calculado=40000; comparado=40000
+P23,Euler-Bernoulli u_c_mm,3.301074220916077,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=-3.697083153; comparado=-3.578939697
+P23,Euler-Bernoulli RAy_N,9.031955414684489e-09,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=20000; comparado=20000
+P23,Euler-Bernoulli RBy_N,1.0857274901354686e-08,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=20000; comparado=20000
+P23,Euler-Bernoulli sx_m_MPa,0.356854027509653,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=1.493900239; comparado=1.499250375
+P23,Euler-Bernoulli sx_c_MPa,0.14301947752636465,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=-4.491318464; comparado=-4.497751124
+P31,resultante nodal prevista,0.0,0,1e-08,%,si,"Distribucion calculada, no lectura del solver; calculado=-48000; comparado=-48000"
+P31,equilibrio vertical,1.1035308489226737e-08,0,0.1,%,si,; calculado=47999.99999; comparado=48000
+P31,Euler-Bernoulli u_c_mm,2.862406702360202,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=-5.16239327; comparado=-5.018736617
+P31,Euler-Bernoulli RAy_N,1.0205591631044323e-08,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=24000; comparado=24000
+P31,Euler-Bernoulli RBy_N,1.186502534740915e-08,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=24000; comparado=24000
+P31,Euler-Bernoulli sx_m_MPa,0.33353330194949127,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=1.707348466; comparado=1.713062099
+P31,Euler-Bernoulli sx_c_MPa,0.1196996768315751,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=-5.133034706; comparado=-5.139186296
+P32,resultante nodal prevista,0.0,0,1e-08,%,si,"Distribucion calculada, no lectura del solver; calculado=-48000; comparado=-48000"
+P32,equilibrio vertical,1.2840913162411501e-08,0,0.1,%,si,; calculado=47999.99999; comparado=48000
+P32,Euler-Bernoulli u_c_mm,3.1044709407086826,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=-4.738256937; comparado=-4.595588235
+P32,Euler-Bernoulli RAy_N,1.3389141410395192e-08,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=24000; comparado=24000
+P32,Euler-Bernoulli RBy_N,1.229270007267284e-08,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=24000; comparado=24000
+P32,Euler-Bernoulli sx_m_MPa,0.3455408414204886,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=1.758608103; comparado=1.764705882
+P32,Euler-Bernoulli sx_c_MPa,0.13170745637681452,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=-5.287144899; comparado=-5.294117647
+P33,resultante nodal prevista,0.0,0,1e-08,%,si,"Distribucion calculada, no lectura del solver; calculado=-48000; comparado=-48000"
+P33,equilibrio vertical,9.945476146337265e-09,0,0.1,%,si,; calculado=48000; comparado=48000
+P33,Euler-Bernoulli u_c_mm,3.3010742209160355,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=-4.436499783; comparado=-4.294727636
+P33,Euler-Bernoulli RAy_N,9.033374226419254e-09,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=24000; comparado=24000
+P33,Euler-Bernoulli RBy_N,1.0857578066255276e-08,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=24000; comparado=24000
+P33,Euler-Bernoulli sx_m_MPa,0.35685203969474727,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=1.792680323; comparado=1.79910045
+P33,Euler-Bernoulli sx_c_MPa,0.14301947752634492,0,,%,informativo,Referencia analitica; sin umbral de identidad; calculado=-5.389582157; comparado=-5.397301349
+APDL_M1,equilibrio vertical,4.12099325330928e-09,0,0.1,%,si,; calculado=40000; comparado=40000
+M1,APDL vs PyMAPDL u_c_mm,0.0,0,0.1,%,si,Criterio de equivalencia propuesto: 0.1 %; calculado=-3.93082865; comparado=-3.93082865
+M1,APDL vs PyMAPDL RAy_N,0.0,0,0.1,%,si,Criterio de equivalencia propuesto: 0.1 %; calculado=20000; comparado=20000
+M1,APDL vs PyMAPDL RBy_N,0.0,0,0.1,%,si,Criterio de equivalencia propuesto: 0.1 %; calculado=20000; comparado=20000
+M1,APDL vs PyMAPDL sx_m_MPa,0.0,0,0.1,%,si,Criterio de equivalencia propuesto: 0.1 %; calculado=1.463935733; comparado=1.463935733
+M1,APDL vs PyMAPDL sx_c_MPa,0.0,0,0.1,%,si,Criterio de equivalencia propuesto: 0.1 %; calculado=-4.401307106; comparado=-4.401307106
+M1-M2,cambio u_c_mm,0.44874216070068546,0,,%,informativo,; calculado=-3.93082865; comparado=-3.948547447
+M1-M2,cambio sx_m_MPa,0.10720245279602446,0,,%,informativo,; calculado=1.463935733; comparado=1.465506792
+M1-M2,cambio sx_c_MPa,0.10547128717232458,0,,%,informativo,; calculado=-4.401307106; comparado=-4.405954123
+M2-M3,cambio u_c_mm,0.39387644320196047,0,2,%,si,; calculado=-3.948547447; comparado=-3.964161345
+M2-M3,cambio sx_m_MPa,0.026823919812703413,0,5,%,si,; calculado=1.465506792; comparado=1.465900004
+M2-M3,cambio sx_c_MPa,0.026394673674951137,0,5,%,si,; calculado=-4.405954123; comparado=-4.407117367
+P11,linealidad u_c_mm,1.2903585215933044e-14,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=-3.441595513; comparado=-3.441595513
+P11,linealidad RAy_N,4.3200998338623107e-13,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=16000; comparado=16000
+P11,linealidad RBy_N,1.3642420528212471e-13,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=16000; comparado=16000
+P11,linealidad sx_m_MPa,1.047319526290998e-06,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=1.138232291; comparado=1.138232279
+P11,linealidad sx_c_MPa,4.180309115814154e-06,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=-3.422023058; comparado=-3.422023201
+P31,linealidad u_c_mm,0.0,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=-5.16239327; comparado=-5.16239327
+P31,linealidad RAy_N,2.273736754664374e-13,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=24000; comparado=24000
+P31,linealidad RBy_N,9.398111919435259e-13,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=24000; comparado=24000
+P31,linealidad sx_m_MPa,2.792852083114559e-06,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=1.707348466; comparado=1.707348418
+P31,linealidad sx_c_MPa,1.8579151510486134e-06,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=-5.133034706; comparado=-5.133034801
+P12,linealidad u_c_mm,1.405862585516936e-14,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=-3.158837958; comparado=-3.158837958
+P12,linealidad RAy_N,4.547473509473546e-13,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=16000; comparado=16000
+P12,linealidad RBy_N,2.501110430183017e-13,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=16000; comparado=16000
+P12,linealidad sx_m_MPa,6.100754195849329e-06,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=1.172405362; comparado=1.172405434
+P12,linealidad sx_c_MPa,2.0292305570699045e-06,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=-3.524763227; comparado=-3.524763298
+P32,linealidad u_c_mm,5.6234503420677446e-14,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=-4.738256937; comparado=-4.738256937
+P32,linealidad RAy_N,8.185452317052383e-13,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=24000; comparado=24000
+P32,linealidad RBy_N,3.9411437081671775e-13,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=24000; comparado=24000
+P32,linealidad sx_m_MPa,2.711446313475087e-06,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=1.758608103; comparado=1.75860815
+P32,linealidad sx_c_MPa,9.018802419870148e-07,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=-5.287144899; comparado=-5.287144947
+P13,linealidad u_c_mm,3.0029701221753353e-14,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=-2.957666522; comparado=-2.957666522
+P13,linealidad RAy_N,1.3756107365557984e-12,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=16000; comparado=16000
+P13,linealidad RBy_N,3.069544618816902e-13,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=16000; comparado=16000
+P13,linealidad sx_m_MPa,1.9949338792353273e-06,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=1.195120215; comparado=1.195120192
+P13,linealidad sx_c_MPa,3.3177698959361565e-06,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=-3.593054891; comparado=-3.593054771
+P33,linealidad u_c_mm,4.003960162900448e-14,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=-4.436499783; comparado=-4.436499783
+P33,linealidad RAy_N,1.4097167878753638e-12,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=24000; comparado=24000
+P33,linealidad RBy_N,3.0316490062389153e-13,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=24000; comparado=24000
+P33,linealidad sx_m_MPa,1.994933910200777e-06,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=1.792680323; comparado=1.792680287
+P33,linealidad sx_c_MPa,0.0,0,0.1,%,si,Criterio propuesto: 0.1 %; calculado=-5.389582157; comparado=-5.389582157

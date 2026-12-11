@@ -1,35 +1,135 @@
 # H03 | Viga bicapa automatizada en APDL y PyMAPDL
-Modelo obligatorio 2D de ancho común 200 mm. No sustituya esta geometría por una sección de anchos distintos.
-Se suministran datos, conectividad conforme, distribución consistente de la carga y gestión de casos.
-Se evalúan los bloques mecánicos que usted complete, su verificación e interpretación.
 
-1. Lea la consigna de Moodle y `CONTRATO_RESULTADOS.md`. Ejecute `python -m pytest -q`.
-2. Complete `apdl/modelo_base.mac` y ejecute `python src/ejecutar_apdl_base.py` (M1).
-3. Complete `src/modelo.py`: propiedades, contorno/carga y extracción. Complete `src/referencia.py` por separado.
-4. Ejecute `python src/estudio.py --fase convergencia`. Compare M1 con el caso APDL.
-5. Justifique la malla elegida y ejecute, por ejemplo, `python src/estudio.py --fase parametrico --malla M2` (no elija M2 sin evidencia).
-6. Agregue `src/postproceso.py` para regenerar verificacion.csv, tabla de convergencia y figuras desde los CSV, sin valores pegados manualmente.
-7. Congele producto e informe antes del cuestionario. Cada integrante entregará su defensa individual usando `defensa/main.tex`.
+## Integrantes
 
-Los `NotImplementedError` son deliberados. El lanzador marca los casos fallidos y no los transforma en ceros válidos.
-La equivalencia APDL/PyMAPDL debe explicarse con al menos tres bloques: materiales/elementos, cargas/restricciones, resultados.
-La automatización evaluada utiliza métodos PyMAPDL y funciones; no basta envolver un script opaco con `mapdl.input`.
-## Entorno y ejecución
-Abra la carpeta de la actividad (no una carpeta superior) en VS Code. Use el intérprete del entorno del laboratorio.
-Para un entorno propio: `python -m venv .venv`, active ese entorno y ejecute `python -m pip install -r requirements.txt`.
-En Windows puede ejecutar `.venv\Scripts\python.exe` sin cambiar la política de PowerShell. En Linux use `.venv/bin/python`.
-Las actividades T06, T07 y H03 necesitan un motor MAPDL instalado y una licencia accesible. El paquete Python no los incluye.
-El lanzador suministrado inicia y cierra solo su propia sesión local. Para un servidor del laboratorio utilice el acceso provisto por el docente.
-No comparta credenciales ni exponga puertos del solver. No ejecute código recibido sin revisarlo.
-Los bloques PENDIENTE/NotImplementedError son trabajo del estudiante, no fallos del entorno.
+- Scarlette Vargas Guerrero.
+- Gabriela Soto Guzman.
 
-## Informe y entrega
-Reutilice `informe/main.tex`: es la plantilla U1 con el contenido orientador actualizado.
-Conserve `README.md`, entradas, código, CSV, logs y versiones. Incluya el PDF compilado y todas sus fuentes.
-Complete `entrega.json` y `USO_IA.md`; copie la URL real del repositorio y el hash completo del commit evaluado.
-No incluya `.venv`, `.git`, credenciales ni archivos binarios grandes del solver. Los logs textuales sí se entregan.
-Las tolerancias comprueban resultados; no confunda un test que pasa con validación experimental.
+## Descripción
 
-## Preentrega
-Ejecute `python verificar_entrega.py .` para detectar archivos faltantes; no ejecuta el código ni reemplaza la rúbrica. Las advertencias son de estructura, no una nota.
-Tras verificar su entorno, registre sus versiones con `python -m pip freeze > requirements-lock.txt`. No incluya `.venv` en la entrega.
+Modelación y verificación de una viga bicapa de madera
+y hormigón mediante APDL y PyMAPDL, considerando un
+modelo bidimensional de ancho constante de 200 mm,
+elasticidad lineal y unión perfecta entre materiales.
+
+Se utiliza una referencia independiente de Euler-Bernoulli
+para contrastar los resultados numéricos.
+
+## Entorno utilizado
+
+- Visual Studio Code.
+- Python 3.12.10.
+- PyMAPDL 0.74.1.
+- ANSYS MAPDL 2026 R1 (26.1), licencia Academic Student.
+- Overleaf para la compilación del informe LaTeX.
+
+## Estructura del proyecto
+
+- apdl/: modelo APDL y generación de malla.
+- datos/: propiedades, discretizaciones y casos paramétricos.
+- src/: implementación, referencia analítica y postproceso.
+- tests/: pruebas de geometría y distribución de cargas.
+- salidas/: resultados, verificaciones, figuras y registros.
+- informe/: código LaTeX, bibliografía y figuras.
+- defensa/: plantilla individual suministrada por el docente.
+
+## Instalación
+
+Abrir la carpeta principal del proyecto en VS Code.
+Ejecutar los siguientes comandos en PowerShell:
+
+    py -3.12 -m venv .venv
+    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+Se requiere una instalación de ANSYS MAPDL con licencia
+disponible para reproducir los análisis numéricos.
+
+## Procedimiento de ejecución
+
+### 1. Pruebas y comprobación del entorno
+
+    .\.venv\Scripts\python.exe -m pytest -q
+
+    .\.venv\Scripts\python.exe src/verificar_instalacion.py
+
+### 2. Caso base APDL
+
+    .\.venv\Scripts\python.exe src/ejecutar_apdl_base.py
+
+### 3. Estudio de convergencia
+
+    .\.venv\Scripts\python.exe src/estudio.py --fase convergencia
+
+Se ejecutan las mallas M1, M2 y M3, con 320, 1280
+y 5120 elementos, respectivamente.
+
+### 4. Estudio paramétrico
+
+    .\.venv\Scripts\python.exe src/estudio.py --fase parametrico --malla M2
+
+Se seleccionó M2 por cumplir los criterios de convergencia
+respecto a M3, utilizando un 75% menos de elementos.
+
+Se ejecutan las nueve combinaciones de carga y módulo
+de elasticidad del hormigón definidas en datos/casos.csv.
+
+### 5. Postproceso
+
+Para reproducir el postproceso de los resultados entregados,
+ejecutar desde la carpeta principal:
+
+    .\.venv\Scripts\python.exe src/postproceso.py --conv salidas/convergencia_20261211_001134_090402/resultados.csv --param salidas/parametrico_20261211_001719_134191/resultados.csv --apdl salidas/apdl_20261211_000303_476763/resultados_apdl.json
+
+Si se realizan nuevas ejecuciones, sustituir las rutas
+anteriores por las carpetas generadas en cada análisis.
+
+El postproceso puede ejecutarse sin ANSYS, utilizando
+los archivos CSV y JSON existentes.
+
+## Resultados y verificaciones
+
+El postproceso genera:
+
+- salidas/verificacion.csv
+- salidas/tabla_convergencia.csv
+- salidas/convergencia.png
+- salidas/sensibilidad.png
+
+Se verifican el equilibrio vertical, la equivalencia
+APDL-PyMAPDL, la convergencia de malla y la linealidad
+respecto a la carga.
+
+Los criterios de aceptación utilizados son:
+
+- Equilibrio: 0,1%.
+- Cambio M2-M3 del desplazamiento: 2%.
+- Cambio M2-M3 de las tensiones: 5%.
+- Equivalencia APDL-PyMAPDL: 0,1% (criterio propuesto).
+- Linealidad de carga: 0,1% (criterio propuesto).
+
+La comparación con Euler-Bernoulli es informativa.
+Las verificaciones numéricas no constituyen una
+validación experimental.
+
+## Informe
+
+El informe se genera desde informe/main.tex mediante
+LaTeX, utilizando referencias.bib y las imágenes
+almacenadas en informe/figures.
+
+Formato A4, 11 puntos, márgenes de 2,4 cm y tres páginas.
+
+## Verificación de entrega
+
+Desde la carpeta principal del proyecto:
+
+    python verificar_entrega.py .
+
+Esta comprobación revisa la estructura de los archivos
+y no sustituye la verificación técnica del modelo.
+
+Se incluyen los registros de ejecución, versiones,
+bitácora, declaración de uso de IA y datos del repositorio.
+
+Se excluyen los entornos virtuales, archivos temporales,
+credenciales y archivos binarios del solver.
